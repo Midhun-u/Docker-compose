@@ -1,0 +1,21 @@
+name: "app"
+
+services: 
+
+  db:
+    image: mongo:latest
+    ports:
+      - "27018:27017"
+    volumes: 
+      - /home/midhun/mongodb_data:/data/db # /home/midhun/mongodb_data -> add any folder you want
+
+
+  server: 
+    container_name: server
+    depends_on: 
+      - db
+    build: ./
+    ports: 
+      - "5000:5000"
+    environment: 
+      MONGODB_URL: mongodb://db:27017/DATABASE
